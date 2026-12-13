@@ -4,7 +4,7 @@ pham duy anh,ma duc duy
 
 ## Gym Manager · C# WinForms
 
-[Tải bản đầy đủ cho Windows x64](https://github.com/maduygg-coder/quanlyphonggym/releases/download/v1.0.0/GymManager.zip)
+[Tải bản đầy đủ cho Windows x64](https://github.com/maduygg-coder/quanlyphonggym/archive/refs/heads/windows-x64.zip)
 
 Giải nén rồi mở GymManager.exe. Đăng nhập thử bằng `admin` và `Gym@123`. Chỉ dùng dữ liệu mẫu.
 
