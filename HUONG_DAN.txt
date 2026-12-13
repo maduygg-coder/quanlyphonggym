@@ -1,0 +1,43 @@
+GYM MANAGER    |    Lập trình nâng cao    |    C# WinForms
+
+1. CHẠY THỬ
+Giải nén toàn bộ ZIP. Trên Windows 10/11 x64, mở GymManager.exe.
+Bản chạy kèm .NET 8, không cần Node.js hoặc cài SQL Server.
+Đăng nhập bằng admin và mật khẩu Gym@123 (phân biệt hoa thường).
+Tài khoản này chỉ phục vụ bài thực hành. Hãy dùng dữ liệu giả.
+
+2. MỞ MÃ NGUỒN
+Mở GymManager.sln bằng Visual Studio 2022 từ 17.8 với .NET desktop development
+và SDK .NET 8 phù hợp. Chờ NuGet tải thư viện lần đầu, nhấn chuột phải vào GUI
+> Set as Startup Project > F5. Giao diện viết bằng C# trong GUI, chỉnh trong
+mã nguồn. Không có bố cục kéo thả Designer.
+Để biên dịch và kiểm tra từ thư mục chứa solution, chạy
+dotnet build
+dotnet run --project Tests
+Tests tạo một CSDL tạm riêng và xuất Schema.sql cho SQL Server.
+
+3. DỮ LIỆU
+SQLite mặc định tự tạo ở %LOCALAPPDATA%\GymManagerVN\gym.db
+Bản EXE và F5 cùng dùng tệp này. Đóng ứng dụng trước khi sao lưu cả thư mục.
+Để xem lại dữ liệu mẫu ban đầu, đổi tên thư mục GymManagerVN rồi mở lại.
+Lần đầu có 8 hội viên giả định, 4 gói tập và 7 hóa đơn.
+
+4. SQL SERVER (TÙY CHỌN)
+Nếu đã cài LocalDB, mở PowerShell trong thư mục giải nén và chạy hai dòng
+$env:GYM_SQL='Server=(localdb)\MSSQLLocalDB;Database=GymManagerDemo;Trusted_Connection=True;TrustServerCertificate=True'
+.\GymManager.exe
+
+Dùng tên CSDL mới, tài khoản Windows có quyền tạo CSDL. EF Core tự tạo
+bảng khi đăng nhập lần đầu. Không cần chạy Schema.sql trước. SQL Server
+khởi tạo tài khoản và 4 gói, không chèn hội viên mẫu. Dữ liệu hai chế độ
+độc lập. Đóng PowerShell và mở EXE bình thường để trở về SQLite.
+
+5. KỊCH BẢN DEMO
+- Mở Tổng quan, ghi lại số hội viên và doanh thu tháng.
+- Vào Đăng ký & gia hạn, chọn thêm mới, nhập họ tên, SĐT 10 chữ số
+  bắt đầu bằng 0, ngày sinh và địa chỉ. Chọn gói Tiêu chuẩn 3 tháng.
+- Kiểm tra ngày, xác nhận đã thu 1.200.000 đ. Tìm theo SĐT ở Hóa đơn.
+- Chọn lại hội viên đó, gia hạn gói Cơ bản 1 tháng. Kỳ mới bắt đầu
+  ngay sau ngày tập cuối. Tổng thu tăng 1.650.000 đ, có hai hóa đơn.
+- Xem Thống kê, chọn ngày hôm nay. Thử xóa hội viên đã có hóa đơn.
+  Ứng dụng phải từ chối. Có thể ngừng bán gói qua Chỉnh sửa.

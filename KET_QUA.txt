@@ -1,0 +1,11 @@
+PASS login
+PASS seed
+PASS rollback
+PASS register
+PASS renew
+PASS revenue
+PASS history
+PASS duplicate
+PASS price
+PASS update
+PASS delete
